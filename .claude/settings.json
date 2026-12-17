@@ -1,0 +1,18 @@
+{
+  "enableAllProjectMcpServers": true,
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{const p=JSON.parse(d);const f=p.tool_input?.file_path||p.tool_response?.filePath||'';if(!f.match(/\\.(ts|tsx)$/)){process.exit(0);}const {execSync}=require('child_process');try{execSync('npx eslint --no-warn-ignored \\\"'+f+'\\\"',{stdio:'inherit'});}catch(e){process.exit(e.status||1);}});\" 2>/dev/null || true",
+            "timeout": 30,
+            "statusMessage": "ESLint 검사 중..."
+          }
+        ]
+      }
+    ]
+  }
+}
